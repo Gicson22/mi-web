@@ -1,0 +1,15 @@
+@if (toastService.toasts().length > 0) {
+  <div class="toast-stack" aria-live="polite">
+    @for (item of toastService.toasts(); track item.id) {
+      <div class="toast-card" [class]="'toast-' + item.type">
+        <div class="toast-body">
+          <strong>{{ item.title }}</strong>
+          <p>{{ item.message }}</p>
+        </div>
+        <button type="button" class="toast-close" (click)="toastService.dismiss(item.id)" aria-label="Cerrar">
+          ✕
+        </button>
+      </div>
+    }
+  </div>
+}

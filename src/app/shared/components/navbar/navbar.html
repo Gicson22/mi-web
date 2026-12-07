@@ -1,0 +1,29 @@
+<header class="topbar">
+  <div class="topbar-inner">
+    <a routerLink="/" class="brand">
+      <span class="brand-mark">GR</span>
+      <span class="brand-text">
+        <strong>Gicson Rivas</strong>
+        <small>Full Stack · Java & Angular</small>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+      <a href="#casos">Casos</a>
+      <a href="#stack">Stack</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#contacto">Contacto</a>
+      <a routerLink="/arquitectura" routerLinkActive="active" class="nav-arch">Arquitectura</a>
+    </nav>
+
+    <button
+      type="button"
+      class="tech-lead-btn"
+      [class.is-active]="authDemo.isTechLeadMode()"
+      (click)="toggleTechLeadMode()"
+    >
+      {{ authDemo.isTechLeadMode() ? 'Modo Tech Lead: ON' : 'Activar Modo Tech Lead' }}
+    </button>
+  </div>
+</header>

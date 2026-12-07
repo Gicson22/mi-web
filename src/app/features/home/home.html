@@ -1,0 +1,229 @@
+<main class="page-container">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">Disponible para retos Full Stack &amp; Backend Java</div>
+    <h1>{{ portfolio.profile.fullName }}</h1>
+    <p class="hero-role">{{ portfolio.profile.headline }}</p>
+    <p class="hero-summary">{{ portfolio.profile.subheadline }}</p>
+
+    <div class="hero-actions">
+      <a href="#casos" class="btn btn-primary">Ver casos de ingeniería</a>
+      <a href="#contacto" class="btn btn-secondary">Contactar</a>
+      <span class="hero-contact-pill">{{ portfolio.profile.phone }} · {{ portfolio.profile.email }}</span>
+    </div>
+  </section>
+
+  <!-- CASOS DE INGENIERÍA -->
+  <section id="casos" class="section">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Evidencia real</span>
+        <h2>Casos de Ingeniería</h2>
+        <p>Qué problema existía, qué decisión técnica tomé y por qué importa en producción.</p>
+      </div>
+      <span class="result-count">{{ portfolio.totalFiltered() }} caso(s)</span>
+    </div>
+
+    <div class="toolbar">
+      <div class="filter-group" role="group" aria-label="Filtrar por categoría">
+        @for (category of portfolio.categories; track category) {
+          <button
+            type="button"
+            class="filter-btn"
+            [class.active]="portfolio.selectedCategory() === category"
+            (click)="onCategorySelect(category)"
+          >
+            {{ category }}
+          </button>
+        }
+      </div>
+
+      <input
+        type="search"
+        class="search-input"
+        placeholder="Buscar por stack, problema o decisión (ej. WebFlux, Signals, QR, PDF)..."
+        [ngModel]="portfolio.searchQuery()"
+        (ngModelChange)="onSearchChange($event)"
+      />
+    </div>
+
+    <div class="cases-grid">
+      @for (project of portfolio.filteredProjects(); track project.id) {
+        <article class="case-card">
+          <div class="case-top">
+            <span class="case-tag">{{ project.category }}</span>
+            @if (project.youtubeId) {
+              <span class="media-badge">Video Demo</span>
+            } @else if (project.links.length > 0) {
+              <span class="media-badge live">Deploy Activo</span>
+            }
+          </div>
+
+          <h3>{{ project.title }}</h3>
+          <p class="case-subtitle">{{ project.subtitle }}</p>
+
+          <div class="case-blocks">
+            <div class="block">
+              <strong>El problema</strong>
+              <p>{{ project.problem }}</p>
+            </div>
+            <div class="block">
+              <strong>Decisión técnica</strong>
+              <p>{{ project.technicalDecision }}</p>
+            </div>
+            <div class="block">
+              <strong>Por qué</strong>
+              <p>{{ project.whyItMatters }}</p>
+            </div>
+          </div>
+
+          <div class="stack-row">
+            @for (tech of project.stack; track tech) {
+              <span class="tech-chip">{{ tech }}</span>
+            }
+          </div>
+
+          <div class="card-footer">
+            <button type="button" class="btn btn-sm btn-primary" (click)="openCase(project)">
+              Inspeccionar caso
+            </button>
+
+            @for (link of project.links; track link.url) {
+              <a [href]="link.url" target="_blank" rel="noopener noreferrer" class="text-link">
+                {{ link.label }} ↗
+              </a>
+            }
+          </div>
+        </article>
+      } @empty {
+        <div class="empty-state">
+          <p>No hay casos que coincidan con ese filtro o búsqueda.</p>
+          <button
+            type="button"
+            class="btn btn-secondary"
+            (click)="onCategorySelect('Todos'); onSearchChange('')"
+          >
+            Limpiar filtros
+          </button>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- STACK TÉCNICO -->
+  <section id="stack" class="section">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Capacidades</span>
+        <h2>Stack Técnico</h2>
+        <p>Herramientas y patrones aplicados en proyectos empresariales y sistemas propios.</p>
+      </div>
+    </div>
+
+    <div class="stack-grid">
+      @for (group of portfolio.stackGroups; track group.area) {
+        <div class="stack-card">
+          <h3>{{ group.area }}</h3>
+          <div class="stack-row">
+            @for (item of group.items; track item) {
+              <span class="tech-chip">{{ item }}</span>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- EXPERIENCIA -->
+  <section id="experiencia" class="section">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Trayectoria</span>
+        <h2>Experiencia Profesional</h2>
+        <p>Sistemas empresariales, microservicios reactivos y aplicaciones web en producción.</p>
+      </div>
+    </div>
+
+    <div class="timeline">
+      @for (exp of portfolio.experiences(); track exp.company + exp.period) {
+        <article class="exp-card">
+          <div class="exp-header">
+            <div>
+              <h3>{{ exp.role }}</h3>
+              <p class="exp-company">{{ exp.company }} · <span>{{ exp.location }}</span></p>
+            </div>
+            <span class="exp-period">{{ exp.period }}</span>
+          </div>
+
+          <ul class="exp-list">
+            @for (bullet of exp.highlights; track bullet) {
+              <li>{{ bullet }}</li>
+            }
+          </ul>
+
+          <div class="stack-row">
+            @for (tech of exp.stack; track tech) {
+              <span class="tech-chip">{{ tech }}</span>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="section">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Directo</span>
+        <h2>Contacto</h2>
+        <p>¿Evaluando perfiles Full Stack o Backend Java? Escríbeme o contáctame por correo/teléfono.</p>
+      </div>
+    </div>
+
+    <form class="contact-card" (submit)="submitContact($event)">
+      <div class="form-row">
+        <label>
+          <span>Nombre o empresa</span>
+          <input
+            type="text"
+            placeholder="Ej. Carolina / Tech Lead"
+            [ngModel]="contactName()"
+            (ngModelChange)="contactName.set($event)"
+            name="contactName"
+          />
+        </label>
+        <label>
+          <span>Correo electrónico</span>
+          <input
+            type="email"
+            placeholder="nombre@empresa.com"
+            [ngModel]="contactEmail()"
+            (ngModelChange)="contactEmail.set($event)"
+            name="contactEmail"
+          />
+        </label>
+      </div>
+
+      <label>
+        <span>Mensaje o detalle de la vacante</span>
+        <textarea
+          rows="4"
+          placeholder="Cuéntame sobre el stack, arquitectura o rol que necesitas cubrir..."
+          [ngModel]="contactMessage()"
+          (ngModelChange)="contactMessage.set($event)"
+          name="contactMessage"
+        ></textarea>
+      </label>
+
+      <div class="contact-actions">
+        <button type="submit" class="btn btn-primary" [disabled]="isSending()">
+          {{ isSending() ? 'Enviando...' : 'Enviar mensaje' }}
+        </button>
+        <span class="direct-info">
+          Directo: <strong>{{ portfolio.profile.email }}</strong> · <strong>{{ portfolio.profile.phone }}</strong>
+        </span>
+      </div>
+    </form>
+  </section>
+</main>

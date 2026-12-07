@@ -1,0 +1,103 @@
+.arch-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2.25rem 1.25rem 3rem;
+}
+
+.arch-banner {
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 16px;
+  padding: 1.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.arch-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #047857;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  margin-bottom: 0.5rem;
+}
+
+.arch-banner h1 {
+  margin: 0;
+  font-size: 1.7rem;
+  color: #18181b;
+}
+
+.arch-banner p {
+  margin: 0.35rem 0 0;
+  color: #52525b;
+}
+
+.arch-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.btn-back,
+.btn-exit {
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-back {
+  color: #18181b;
+  background: #f4f4f5;
+  border: 1px solid #d4d4d8;
+}
+
+.btn-exit {
+  color: #ffffff;
+  background: #18181b;
+  border: 1px solid #18181b;
+}
+
+.arch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.1rem;
+}
+
+.arch-card {
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 14px;
+  padding: 1.3rem;
+}
+
+.arch-context {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #1d4ed8;
+  margin-bottom: 0.35rem;
+}
+
+.arch-card h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+  color: #18181b;
+}
+
+.arch-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #3f3f46;
+  line-height: 1.5;
+}

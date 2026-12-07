@@ -1,0 +1,26 @@
+<main class="arch-container">
+  <div class="arch-banner">
+    <div>
+      <span class="arch-badge">Vista Protegida · Tech Lead Mode</span>
+      <h1>Notas de Arquitectura y Criterio Técnico</h1>
+      <p>Resumen de decisiones estructurales aplicadas en mis proyectos y flujos de trabajo.</p>
+    </div>
+
+    <div class="arch-actions">
+      <a routerLink="/" class="btn-back">← Volver al inicio</a>
+      <button type="button" class="btn-exit" (click)="authDemo.logoutTechLeadMode()">
+        Salir del Modo Tech Lead
+      </button>
+    </div>
+  </div>
+
+  <div class="arch-grid">
+    @for (item of decisions; track item.title) {
+      <article class="arch-card">
+        <span class="arch-context">{{ item.context }}</span>
+        <h2>{{ item.title }}</h2>
+        <p>{{ item.rationale }}</p>
+      </article>
+    }
+  </div>
+</main>

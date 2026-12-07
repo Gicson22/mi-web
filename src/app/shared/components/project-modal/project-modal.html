@@ -1,0 +1,68 @@
+@if (portfolio.activeProject(); as project) {
+  <div class="modal-backdrop" (click)="close()">
+    <div class="modal-panel" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <span class="modal-category">{{ project.category }}</span>
+          <h2>{{ project.title }}</h2>
+          <p class="modal-subtitle">{{ project.subtitle }}</p>
+        </div>
+        <button type="button" class="modal-close" (click)="close()" aria-label="Cerrar modal">✕</button>
+      </div>
+
+      @if (safeEmbedUrl(); as embedUrl) {
+        <div class="video-wrapper">
+          <iframe
+            [src]="embedUrl"
+            title="Demo de {{ project.title }}"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+      }
+
+      <div class="case-grid">
+        <div class="case-box problem">
+          <h3>El problema</h3>
+          <p>{{ project.problem }}</p>
+        </div>
+        <div class="case-box decision">
+          <h3>La decisión técnica</h3>
+          <p>{{ project.technicalDecision }}</p>
+        </div>
+        <div class="case-box why">
+          <h3>Por qué importa</h3>
+          <p>{{ project.whyItMatters }}</p>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <h3>Puntos clave de implementación</h3>
+        <ul class="notes-list">
+          @for (note of project.architectureNotes; track note) {
+            <li>{{ note }}</li>
+          }
+        </ul>
+      </div>
+
+      <div class="modal-section">
+        <h3>Stack utilizado</h3>
+        <div class="stack-pills">
+          @for (tech of project.stack; track tech) {
+            <span class="pill">{{ tech }}</span>
+          }
+        </div>
+      </div>
+
+      @if (project.links.length > 0) {
+        <div class="modal-actions">
+          @for (link of project.links; track link.url) {
+            <a [href]="link.url" target="_blank" rel="noopener noreferrer" class="action-link">
+              {{ link.label }} ↗
+            </a>
+          }
+        </div>
+      }
+    </div>
+  </div>
+}
